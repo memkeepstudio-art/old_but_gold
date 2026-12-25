@@ -1,0 +1,74 @@
+/* ===== الخطوط ===== */
+@font-face { font-family: "Arslan"; src: url("assets/Arslan-Wessam-B.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "AmiriSlanted"; src: url("assets/Amiri-Slanted.ttf") format("truetype"); font-display: swap; }
+
+/* ===== الأساسيات ===== */
+:root { --ink: #221c17; --light: #fff; --backdrop: #2b2825; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--backdrop); color: var(--ink); font-family: "AmiriSlanted", "Amiri", serif; }
+
+/* كل جزء بنفس نسبة أبعاد صورته، والمقاسات بوحدة cqw لتتناسب مع أي شاشة */
+main { width: min(100%, 487px); margin-inline: auto; }
+.page { position: relative; overflow: hidden; container-type: inline-size; }
+.paper { background: #e9e3d6 url("assets/Untitled\ Design.png") center / 100% 100% no-repeat; }
+
+/* ===== 1) الغلاف ===== */
+.cover {
+  aspect-ratio: 487 / 857;
+  background: #777 url("assets/coupleold.jpeg") center / cover no-repeat;
+  color: var(--light);
+  font-family: "Arslan", "AmiriSlanted", serif;
+  text-align: center;
+  text-shadow: 0 1px 5px rgb(0 0 0 / .45);
+}
+.date { position: absolute; top: 11.5%; inset-inline: 0; font-size: 8cqw; line-height: 1; }
+.heart { position: absolute; top: 72%; left: 34.5%; width: 32%; aspect-ratio: 151 / 145; container-type: inline-size; }
+.heart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: beat 2.8s ease-in-out 1.6s infinite; }
+.heart p { position: relative; padding-top: 26%; font-size: 12cqw; line-height: 1; }
+.dedication { position: absolute; top: 90.8%; inset-inline: 0; font-size: 5cqw; }
+
+/* ===== 2) الرسالة ===== */
+.letter { aspect-ratio: 7.5/9; }
+.letter-body { position: absolute; top: 10.5%; right: 7%; left: 5%; font-size: calc(3.5cqw * var(--fit, 1)); }
+.line { width: max-content; height: 1.9em; line-height: 1.9; white-space: nowrap; }
+.line.typing::after {
+  content: ""; display: inline-block; width: 1px; height: 1em;
+  margin-inline-start: 2px; vertical-align: middle; background: currentColor;
+  animation: blink .7s steps(1) infinite;
+}
+.signature { position: absolute; top: 89%; left: 14%; font-size: 3.5cqw; }
+.letter.animate .signature { opacity: 0; transition: opacity 1.2s; }
+.letter.done .signature { opacity: 1; }
+.rose { position: absolute; right: 4%; bottom: 3%; width: 28%; }
+
+/* ===== 3) الأغنية ===== */
+.song { aspect-ratio: 8/9; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.song-words { position: absolute; top: 18%; inset-inline: 0; text-align: center; font-size: 4.6cqw; line-height: 1.65; }
+.disc { position: absolute; top: 39.7%; left: 29.5%; width: 39%; aspect-ratio: 1; border-radius: 50%; }
+.disc img { width: 100%; height: 100%; object-fit: contain; animation: spin 4s linear infinite paused; }
+.song.playing .disc img { animation-play-state: running; }
+.arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-linecap: round; }
+.arrow path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s ease .8s; }
+.arrow.visible path { stroke-dashoffset: 0; }
+.hint { position: absolute; top: 78%; left: 36%; font-size: 3cqw; white-space: nowrap; color: #b40000;  }
+
+/* ===== 4) الختام ===== */
+.together { aspect-ratio: 267 / 353; }
+.vow { position: absolute; top: 13.5%; inset-inline: 0; text-align: center; font-size: 4.6cqw; line-height: 1.7; }
+.hands { position: absolute; top: 36%; left: 0; width: 100%; height: 32%; object-fit: cover; }
+
+/* ===== التوقيع ===== */
+footer { padding: 34px 20px 40px; text-align: center; color: #efe8da; font-size: 1.15rem; line-height: 1.8; }
+
+/* ===== الحركات ===== */
+.reveal { opacity: 0; translate: 0 14px; transition: opacity .9s ease var(--d, 0s), translate .9s ease var(--d, 0s); }
+.reveal.visible { opacity: 1; translate: 0 0; }
+@keyframes beat { 0%, 100% { scale: 1; } 50% { scale: 1.035; } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+}
